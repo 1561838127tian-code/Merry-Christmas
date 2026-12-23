@@ -216,6 +216,16 @@
         transform-origin: center;
         opacity: .8;
       }
+      /* The footer's 礼物 control hides the complete gift area without affecting the tree. */
+      .room.gift-hidden .gift-callout,
+      .room.gift-hidden .gift-letter {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      .room.gift-hidden .gift-callout {
+        transform: translate3d(0, 14px, 0) scale(.97);
+      }
       @keyframes gift-hover {
         0%,100% { transform: translate(-50%,-50%) rotateX(-13deg) rotateY(-27deg) translateY(0); }
         50% { transform: translate(-50%,-50%) rotateX(-13deg) rotateY(-27deg) translateY(-4px); }
@@ -344,197 +354,4 @@
         margin: 19px 0 0;
         color: #e9dce8;
         font-family: var(--guide), 'Songti SC', serif;
-        font-size: clamp(12px, 1.15vw, 14px);
-        font-weight: 500;
-        letter-spacing: .075em;
-        line-height: 1.8;
-        white-space: nowrap;
-        text-shadow: 0 0 9px rgba(234,194,220,.24);
-      }
-      .letter-wish span {
-        color: #f2c4dc;
-        font-size: 1.45em;
-        vertical-align: -.08em;
-        margin-left: .12em;
-        text-shadow: 0 0 9px rgba(243,173,210,.6);
-      }
-      @media (max-width: 760px) {
-        .gift-letter { padding: 18px; }
-        .gift-letter-card {
-          width: min(430px, calc(100vw - 42px));
-          min-height: 300px;
-          padding: 28px 16px 23px;
-          transform-origin: 78% 86%;
-        }
-        .letter-kicker { font-size: 10px; letter-spacing: .29em; text-indent: .29em; }
-        .letter-amount { font-size: clamp(43px, 11.5vw, 57px); margin-bottom: 12px; }
-        .letter-message { font-size: clamp(16px, 4.35vw, 20px); letter-spacing: .045em; }
-        .letter-wish { font-size: clamp(10px, 2.8vw, 13px); letter-spacing: .045em; margin-top: 15px; }
-      }
-      @media (max-height: 520px) {
-        .gift-letter-card { min-height: 270px; padding-top: 18px; padding-bottom: 18px; }
-        .letter-amount { margin-bottom: 7px; }
-        .letter-wish { margin-top: 9px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .gift-letter, .gift-letter::before, .gift-letter-card { transition: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="room">
-      <section id="stage" aria-label="雪夜中的光子圣诞树" data-camera="off" data-phase="gather">
-        <canvas id="land" class="art-layer" aria-hidden="true"></canvas>
-        <canvas id="photons" class="art-layer" aria-hidden="true"></canvas>
-        <canvas id="air" class="art-layer" aria-hidden="true"></canvas>
-        <div id="objects" role="group" aria-label="可以拾取的星屑和顶星"></div>
-        <p id="formed-wish" aria-live="polite" hidden></p>
-      </section>
-      <div class="gift-callout" id="gift-callout" role="button" tabindex="0" aria-expanded="false" aria-controls="gift-letter" aria-label="金色立体礼物盒，点击打开">
-        <div class="gift-visual" aria-hidden="true">
-          <div class="gift-ground-glow"></div>
-          <div class="gift-cube">
-            <div class="gift-face gift-front"></div>
-            <div class="gift-face gift-side"></div>
-            <div class="gift-face gift-top"></div>
-            <div class="gift-lid">
-              <div class="gift-face gift-lid-front"></div>
-              <div class="gift-face gift-lid-side"></div>
-              <div class="gift-face gift-lid-top"></div>
-            </div>
-            <div class="gift-bow"><span class="gift-bow-knot"></span></div>
-          </div>
-        </div>
-        <span class="gift-prompt" id="gift-prompt">点击打开</span>
-      </div>
-      <section class="gift-letter" id="gift-letter" aria-hidden="true" aria-label="送给娜宝的礼物卡片">
-        <article class="gift-letter-card">
-          <p class="letter-kicker">A GIFT FROM ME</p>
-          <p class="letter-amount"><span class="currency">¥</span> 520.00</p>
-          <div class="letter-message">
-            <p>来自 <strong>夏夏</strong> 的心意，</p>
-            <p>送给最可爱的 <strong>娜宝</strong></p>
-          </div>
-          <p class="letter-wish">愿你的每一天，都有甜甜的惊喜 <span aria-hidden="true">♡</span></p>
-        </article>
-      </section>
-      <header class="top">
-        <div class="masthead">
-          <div class="nameplate">
-            <span class="sigil" aria-hidden="true"></span>
-            <h1>专属于娜宝的圣诞树</h1>
-          </div>
-          <div class="field-guide" aria-live="polite" aria-atomic="true">
-            <p id="hint">靠近星屑看颜色，轻点或拖向树身。</p>
-          </div>
-          <div class="stage-actions">
-            <button id="back-stage" type="button" class="link-button" hidden>返回</button
-            ><button id="next-stage" type="button" class="stage-link">
-              选好颜色 <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
-        <div class="tools">
-          <button
-            id="sound"
-            class="icon-button"
-            type="button"
-            aria-label="开启音乐"
-            aria-pressed="false"
-            title="开启音乐"
-          >
-            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          </button>
-          <button id="camera-toggle" class="camera-button" type="button" aria-pressed="false">
-            <span class="camera-icon" aria-hidden="true"></span><span id="camera-label">开启手势</span>
-          </button>
-          <p id="camera-status" role="status"></p>
-        </div>
-      </header>
-      <footer class="bottom" hidden>
-        <div class="journey-actions">
-          <button id="edit-tree" class="link-button" type="button">继续选色</button>
-          <button id="replay-tree" class="link-button" type="button">重看成树</button>
-          <button id="open-galaxy" class="link-button" type="button" aria-pressed="false">展开星河</button>
-          <button id="send-tree" class="action" type="button">
-            送给朋友 <span class="arrow" aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </footer>
-      <aside id="hand-monitor" aria-label="手势取景" data-open="true" data-live="false" data-state="off">
-        <div id="camera-frame">
-          <video id="camera" muted playsinline autoplay aria-label="本机摄像头镜像预览" aria-hidden="true"></video>
-          <span class="monitor-label"><i aria-hidden="true"></i><span id="monitor-title">手势取景</span></span>
-          <div id="monitor-panel">
-            <button id="monitor-action" type="button" aria-describedby="monitor-message">
-              <span class="camera-icon" aria-hidden="true"></span><span id="monitor-action-label">开启摄像头</span>
-            </button>
-            <p id="monitor-message">镜像画面仅在本机显示</p>
-          </div>
-        </div>
-        <button id="toggle-preview" class="link-button" type="button" aria-controls="camera-frame" aria-expanded="true" hidden>收起手势小窗</button>
-      </aside>
-      <dialog id="greeting" aria-labelledby="letter-heading">
-        <div class="card-head">
-          <h2 id="letter-heading">把这棵树送给你</h2>
-          <button class="close" id="close-letter" type="button" aria-label="回到雪夜"></button>
-        </div>
-        <div class="inputs">
-          <label
-            >送给<input id="field-to" maxlength="48" placeholder="朋友的名字" autocomplete="off"
-          /></label>
-          <label
-            >署名<input id="field-from" maxlength="48" placeholder="你的名字" autocomplete="off"
-          /></label>
-          <label class="wide"
-            >祝福<textarea id="field-wish" maxlength="360" rows="3" placeholder="想对朋友说的话"></textarea>
-          </label>
-          <div class="wide photo-options">
-            <img id="photo-thumbnail" alt="已选择的照片" hidden />
-            <button class="link-button" data-photo-pick type="button">选照片随祝福分享</button>
-            <button class="link-button" data-photo-remove type="button" hidden>移除照片</button>
-          </div>
-        </div>
-        <div class="exports">
-          <button id="save-html" class="action" type="button">保存独立 HTML</button
-          ><button id="preview-letter" class="link-button" type="button">看收件效果 ↗</button>
-        </div>
-        <div class="export-note">
-          <a class="another-tree" href="./" target="_blank" rel="noopener">再点亮一棵 ↗</a
-          ><span role="status" id="export-status">保存后，朋友可以用浏览器打开收到的 HTML 文件。</span>
-        </div>
-      </dialog>
-      <input id="galaxy-photo" type="file" accept="image/*" hidden />
-      <noscript>请开启浏览器的 JavaScript 来点亮这棵光树。</noscript>
-    </main>
-  
-    <script>
-      (() => {
-        const room = document.querySelector('.room');
-        const stage = document.getElementById('stage');
-        const gift = document.getElementById('gift-callout');
-        const prompt = document.getElementById('gift-prompt');
-        const letter = document.getElementById('gift-letter');
-        if (!room || !stage || !gift || !prompt || !letter) return;
-        const setGiftOpen = (open) => {
-          room.classList.toggle('gift-open', open);
-          gift.setAttribute('aria-expanded', String(open));
-          gift.setAttribute('aria-label', `金色立体礼物盒，点击${open ? '关闭' : '打开'}`);
-          letter.setAttribute('aria-hidden', String(!open));
-          prompt.textContent = open ? '点击关闭' : '点击打开';
-        };
-        const toggleGift = () => {
-          if (stage.dataset.phase !== 'complete') return;
-          setGiftOpen(!room.classList.contains('gift-open'));
-        };
-        gift.addEventListener('click', toggleGift);
-        gift.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            toggleGift();
-          }
-        });
-      })();
-    </script>
-  </body>
-</html>
+        font-size: cl
