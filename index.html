@@ -1,120 +1,53 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#8d1728">
-<title>给娜宝的圣诞惊喜</title>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09050d"><title>Merry Christmas · 娜宝</title>
 <style>
-:root{--red:#a91f35;--deep:#681526;--cream:#fff5e8;--gold:#f6d28b;--green:#1f6048}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-body{min-height:100svh;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#bd4550 0,#812338 48%,#421524 100%);display:flex;align-items:center;justify-content:center}
-.scene{position:relative;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 34px;text-align:center;isolation:isolate}
-.glow{position:absolute;width:min(90vw,480px);aspect-ratio:1;border-radius:50%;background:#ffcf8b;filter:blur(90px);opacity:.13;z-index:-1}
-h1{font-family:Georgia,serif;font-size:clamp(29px,8vw,43px);letter-spacing:3px;margin:0 0 8px;color:#ffe9c5;text-shadow:0 3px 20px #ffcf8b55}
-.subtitle{font-size:14px;letter-spacing:3px;color:#f7d8c7;margin:0 0 30px}
-.instruction{font-size:14px;color:#f9dfc9;margin:18px 0 0;letter-spacing:1px}
-.stocking-button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 18px 18px #25091366);animation:sway 3s ease-in-out infinite;transition:transform .25s}
-.stocking-button:active{transform:scale(.94)}
-.stocking{position:relative;width:190px;height:230px;margin:auto}
-.sock-body{position:absolute;left:38px;top:42px;width:125px;height:155px;background:linear-gradient(135deg,#d9434c,#a51d35 72%);border:5px solid #70172a;border-radius:18px 20px 42px 35px;transform:rotate(8deg);box-shadow:inset 9px 0 12px #ffffff20}
-.sock-foot{position:absolute;left:18px;top:142px;width:145px;height:74px;background:linear-gradient(135deg,#d9434c,#a51d35);border:5px solid #70172a;border-top:0;border-radius:10px 12px 55px 48px;transform:rotate(8deg)}
-.cuff{position:absolute;z-index:2;left:27px;top:29px;width:150px;height:48px;border:5px solid #e7d8c7;border-radius:17px;background:repeating-linear-gradient(90deg,#fff4e6 0 13px,#f0e2d2 13px 17px);box-shadow:0 5px 8px #4c101d55}
-.cuff:after{content:"";position:absolute;left:-4px;right:-4px;bottom:-9px;height:16px;border-radius:50%;background:#fff2e2;border-bottom:3px solid #dfcbbb}
-.heel{position:absolute;z-index:3;left:20px;top:153px;width:48px;height:55px;border-radius:50%;background:#c52d43;transform:rotate(15deg)}
-.toe{position:absolute;z-index:3;left:111px;top:165px;width:48px;height:48px;border-radius:50%;background:#c52d43}
-.star{position:absolute;z-index:4;color:#f9d78f;font-size:30px;text-shadow:0 2px 8px #6e1529}
-.star.one{left:19px;top:75px}.star.two{right:3px;top:110px;font-size:22px}.star.three{right:28px;top:3px;font-size:18px}
-.holly{position:absolute;z-index:4;left:75px;top:89px;font-size:36px}
-.bow{position:absolute;z-index:5;left:2px;top:48px;font-size:44px;transform:rotate(-15deg)}
-.hidden{display:none!important}
-.reveal{width:min(92vw,390px);animation:pop .7s cubic-bezier(.2,.9,.25,1.2) both}
-.envelope{position:relative;padding:25px 20px 24px;border-radius:22px;background:linear-gradient(145deg,#fff9ef,#f5dfc5);color:#702033;box-shadow:0 18px 50px #21091477;border:2px solid #f4d59c}
-.envelope:before{content:"";position:absolute;inset:8px;border:1px dashed #d5a86c;border-radius:15px;pointer-events:none}
-.merry{font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:1px;color:#a51f35;margin:0 0 6px}
-.chinese{font-size:14px;letter-spacing:3px;color:#98623e;margin:0 0 18px}
-.redpacket{position:relative;margin:0 auto 16px;width:170px;height:205px;border-radius:15px;background:linear-gradient(145deg,#e84a4d,#a90e2b 80%);box-shadow:inset 0 0 0 2px #f6bd79,0 8px 16px #5b1c2c33;color:#ffe9b6;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.redpacket:before{content:"";position:absolute;top:-54px;width:190px;height:105px;border-radius:0 0 50% 50%;background:#f5c779;box-shadow:inset 0 -5px 0 #d99a4e}
-.packet-seal{position:absolute;top:25px;width:37px;height:37px;border:2px solid #9f172e;border-radius:50%;background:#f8dda5;color:#9f172e;font-size:20px;line-height:33px;font-weight:bold}
-.amount{position:relative;margin-top:48px;font-family:Georgia,serif;font-size:47px;font-weight:bold;text-shadow:0 2px 0 #7e1427}
-.amount small{font-size:19px;vertical-align:top;margin-right:2px}
-.packet-label{position:relative;font-size:13px;letter-spacing:3px;margin-top:5px}
-.message{font-size:16px;line-height:1.9;margin:8px 0 0;color:#713047}
-.message strong{font-weight:900;color:#b21e39;font-size:18px}
-.note{font-size:11px;color:#a77d69;margin:12px 0 0}
-.again{margin-top:20px;border:1px solid #f4d59c;border-radius:99px;padding:10px 22px;color:#ffe9c5;background:#ffffff12;font-size:13px;cursor:pointer}
-.snow{position:absolute;top:-20px;color:#fff4e8;opacity:.7;animation:fall linear infinite;pointer-events:none}
-.heart{position:absolute;bottom:-20px;color:#ffb4b9;opacity:0;animation:float 4s ease-in infinite;pointer-events:none}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@keyframes pop{0%{opacity:0;transform:translateY(35px) scale(.75)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes fall{to{transform:translateY(110svh) rotate(360deg)}}
-@keyframes float{0%{opacity:0;transform:translateY(0) scale(.7)}20%{opacity:.8}100%{opacity:0;transform:translateY(-100svh) scale(1.3)}}
-@media(max-height:650px){.scene{padding-top:15px;padding-bottom:15px}.subtitle{margin-bottom:12px}.stocking{transform:scale(.82);margin:-10px auto}.instruction{margin-top:4px}.reveal{transform:scale(.88)}}
-</style>
-</head>
-<body>
-<main class="scene">
-  <div class="glow"></div>
-  <h1>Christmas Surprise</h1>
-  <p class="subtitle">一份藏在圣诞袜里的小惊喜</p>
-  <button class="stocking-button" id="stocking" aria-label="点击圣诞袜打开惊喜">
-    <div class="stocking">
-      <span class="star one">✦</span><span class="star two">✧</span><span class="star three">✦</span>
-      <div class="sock-body"></div><div class="sock-foot"></div><div class="heel"></div><div class="toe"></div>
-      <div class="cuff"></div><div class="bow">🎀</div><div class="holly">🎄</div>
-    </div>
-  </button>
-  <p class="instruction" id="instruction">轻轻点一下圣诞袜，拆开惊喜 ♡</p>
-  <section class="reveal hidden" id="reveal" aria-live="polite">
-    <div class="envelope">
-      <p class="merry">Merry Christmas</p>
-      <p class="chinese">圣 诞 快 乐 · 给 最 特 别 的 你</p>
-      <div class="redpacket">
-        <div class="packet-seal">福</div>
-        <div class="amount"><small>¥</small>520</div>
-        <div class="packet-label">圣诞专属红包</div>
-      </div>
-      <p class="message">来自 <strong>夏夏</strong> 的心意<br>送给最可爱的 <strong>娜宝</strong> ♡</p>
-      <p class="note">愿你的每一天，都有甜甜的惊喜。</p>
-    </div>
-    <button class="again" id="again">再看一次 ✨</button>
-  </section>
-</main>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#09050d;color:#fff5ff;font-family:Georgia,'PingFang SC','Microsoft YaHei',serif;touch-action:manipulation}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#stage{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate}.gift,.panel{position:absolute;left:50%;top:49%;transform:translate(-50%,-45%) scale(.8);opacity:0;pointer-events:none;transition:opacity .85s ease,transform .95s cubic-bezier(.2,.75,.25,1);text-align:center}.gift{background:none;border:none;color:#ffe5f7;padding:12px;cursor:pointer;width:180px;filter:drop-shadow(0 0 20px #ff78b9)}.gift.show,.panel.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}.gift svg{width:142px;overflow:visible;display:block;margin:auto;animation:breathe 2.6s ease-in-out infinite}.gift .lid{transform-origin:70px 53px;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .6s}.gift.open .lid{transform:translate(12px,-65px) rotate(20deg);opacity:0}.gift.open svg{animation:none}.gift.open{opacity:0;transform:translate(-50%,-56%) scale(1.12);pointer-events:none;transition-delay:.3s}.hint{font-size:14px;letter-spacing:3px;margin-top:14px;text-shadow:0 0 14px #ffb6e7}.panel{width:min(87vw,390px);top:50%;}.card{position:relative;padding:29px 15px 25px;border:1.5px solid #f9b5e5;border-radius:25px;background:linear-gradient(145deg,rgba(70,22,60,.82),rgba(44,17,54,.79));box-shadow:0 0 22px #f18acb88,inset 0 0 22px #f18acb33,0 16px 65px #0008;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}.eyebrow{color:#ffe1b4;font-size:13px;letter-spacing:3px}.rule{display:flex;align-items:center;gap:9px;justify-content:center;color:#fbd4a9;margin:12px auto;width:85%;font-size:11px}.rule:before,.rule:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#fbd4a977,transparent)}.amount{font-size:clamp(40px,11vw,62px);font-weight:500;white-space:nowrap;color:#fff0c5;text-shadow:0 0 8px #ffcc8c,0 0 26px #ff9b71;margin:9px 0 19px;font-variant-numeric:tabular-nums}.lines{font-size:clamp(16px,4.5vw,22px);line-height:1.9;letter-spacing:.4px}.lines strong{font-weight:900;color:#ffe4b5;text-shadow:0 0 12px #ffb9a0;font-size:1.13em}.wish{font-size:clamp(11px,3.2vw,14px);color:#f5d8ec;line-height:1.7}.again{margin-top:23px;border:1.5px solid #fff3ff;border-radius:99px;padding:10px 35px;color:#fff;background:linear-gradient(120deg,#54265f,#792e77);font-size:16px;letter-spacing:2px;box-shadow:0 0 17px #d86aca66;cursor:pointer}.again:active{transform:scale(.96)}.spark{position:absolute;color:#fff0c5;text-shadow:0 0 12px #ffb6e7;font-size:24px}.s1{left:-10px;top:15px}.s2{right:-9px;bottom:25px}@keyframes breathe{0%,100%{transform:translateY(0) rotate(-2deg);filter:brightness(1)}50%{transform:translateY(-6px) rotate(2deg);filter:brightness(1.25)}}@media(max-height:520px){.card{padding:14px}.amount{margin:4px 0;font-size:39px}.again{margin-top:12px}.rule{margin:5px auto}.lines{font-size:16px}}
+
+/* Preview typography inspired by the user's reference image */
+body{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif}
+.eyebrow{font-family:"Noto Serif Display","Times New Roman",serif;font-size:11px;font-weight:500;letter-spacing:4px;color:#ffe5c5;text-shadow:0 0 9px #f4b9dd}
+.amount{font-family:"Noto Serif Display","Bodoni 72","Didot","Times New Roman",serif;font-size:clamp(43px,12vw,66px);font-weight:700;letter-spacing:-1.1px;font-variant-numeric:lining-nums tabular-nums;color:#fff0ce;text-shadow:0 0 5px #fff0c5,0 0 15px #ffca91,0 0 30px #f18cc4}
+.lines{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;font-weight:500;font-size:clamp(17px,4.6vw,22px);line-height:1.95;letter-spacing:.7px;color:#fff1f7}
+.lines strong{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;font-weight:700;color:#ffe3b5;text-shadow:0 0 10px #ffb9a0}
+.wish{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;font-size:clamp(12px,3.3vw,14px);letter-spacing:1px;color:#f7deef}
+.again{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;font-weight:500;letter-spacing:2px}
+
+
+/* 夏夏、娜宝：粉色加粗，不使用金色 */
+.lines strong{font-weight:800;color:#ffacd8;text-shadow:0 0 9px #ff78bd,0 0 20px #e95bb2}
+
+/* 顶部圣诞标题：三个阶段始终保留 */
+.hero{position:absolute;z-index:3;top:max(24px,env(safe-area-inset-top));left:50%;width:100%;padding:0 14px;transform:translateX(-50%);text-align:center;pointer-events:none;animation:heroIn 1.15s ease-out both}
+.hero-kicker{font-family:"Times New Roman",Georgia,serif;font-size:clamp(8px,2.2vw,10px);font-weight:600;letter-spacing:4.5px;color:#f4d7ed;text-shadow:0 0 12px #ed9bd4;opacity:.92}
+.hero-title{margin:7px 0 0;font-family:"Bodoni 72","Didot","Times New Roman",Georgia,serif;font-size:clamp(30px,8vw,45px);font-weight:700;font-style:italic;letter-spacing:-.8px;line-height:1.12;color:#fff2fb;text-shadow:0 0 5px #fff,0 0 15px #f5a8df,0 0 32px #c75ab6}
+@keyframes heroIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-height:600px){.hero{top:max(12px,env(safe-area-inset-top))}.hero-title{font-size:clamp(25px,6vw,34px);margin-top:4px}.hero-kicker{font-size:8px}}
+
+</style></head><body><canvas id="canvas"></canvas><main id="stage"><header class="hero"><div class="hero-kicker" id="heroKicker"></div><h1 class="hero-title" id="heroTitle"></h1></header>
+<button id="gift" class="gift" aria-label="点击礼物" disabled><svg viewBox="0 0 140 145" aria-hidden="true"><defs><linearGradient id="face" x2="1" y2="1"><stop stop-color="#ffb4e6" stop-opacity=".8"/><stop offset="1" stop-color="#9d40bd" stop-opacity=".65"/></linearGradient><linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#fff1c9"/><stop offset="1" stop-color="#fa9abf"/></linearGradient></defs><g stroke="#ffe0fa" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#face)" d="M16 60L70 78 124 60 124 118 70 138 16 118Z"/><path fill="#d275d3" fill-opacity=".4" d="M70 78L124 60V118L70 138Z"/><path fill="url(#ribbon)" stroke="none" d="M60 75L70 78 80 75 80 134 70 138 60 134Z"/><g class="lid"><path fill="url(#face)" d="M10 48L70 29 130 48 70 69Z M10 48V64L70 85 130 64V48L70 69Z"/><path fill="url(#ribbon)" stroke="none" d="M60 32L72 29 82 33 22 53 10 49Z M61 66L70 69 80 66V82L70 85 61 82Z"/><path d="M70 36C31 37 24 6 43 9 55 10 64 24 70 36C80 15 94 5 104 12 120 29 87 42 70 36Z" fill="url(#ribbon)" stroke="#fff1d6"/><circle cx="70" cy="35" r="7" fill="#ffdeae"/></g></g><g fill="#fff8ff"><circle cx="35" cy="91" r="1.5"/><circle cx="95" cy="96" r="1.5"/><circle cx="48" cy="113" r="1"/><circle cx="110" cy="83" r="1.2"/></g></svg><div class="hint" id="hint"></div></button>
+<section id="panel" class="panel" aria-live="polite" inert><div class="card"><span class="spark s1">✧</span><span class="spark s2">✦</span><div id="eyebrow" class="eyebrow"></div><div class="rule">✦</div><div id="amount" class="amount"></div><div class="lines"><div><span id="pre"></span> <strong id="sender"></strong> <span id="post"></span></div><div><span id="pre2"></span> <strong id="recipient"></strong></div></div><div class="rule">✦</div><div id="wish" class="wish"></div></div><button id="again" class="again"></button></section></main>
 <script>
-const stocking=document.getElementById('stocking');
-const reveal=document.getElementById('reveal');
-const instruction=document.getElementById('instruction');
-stocking.addEventListener('click',()=>{
-  stocking.classList.add('hidden');
-  instruction.classList.add('hidden');
-  reveal.classList.remove('hidden');
-  burst();
-});
-document.getElementById('again').addEventListener('click',()=>{
-  reveal.classList.add('hidden');
-  stocking.classList.remove('hidden');
-  instruction.classList.remove('hidden');
-});
-function burst(){
-  for(let i=0;i<18;i++){
-    const el=document.createElement('span');
-    el.className='heart';el.textContent=['♥','♡','✦'][i%3];
-    el.style.left=(Math.random()*100)+'vw';
-    el.style.animationDelay=(Math.random()*1.2)+'s';
-    el.style.animationDuration=(3+Math.random()*2)+'s';
-    document.body.appendChild(el);
-    setTimeout(()=>el.remove(),5500);
-  }
-}
-for(let i=0;i<24;i++){
-  const el=document.createElement('span');el.className='snow';el.textContent='❄';
-  el.style.left=(Math.random()*100)+'vw';
-  el.style.fontSize=(9+Math.random()*13)+'px';
-  el.style.animationDuration=(6+Math.random()*9)+'s';
-  el.style.animationDelay=(-Math.random()*12)+'s';
-  document.body.appendChild(el);
-}
-</script>
-</body>
-</html>
+// ===== 修改此处即可自定义文案、背景、动画时间 =====
+const CONFIG={background:'#09050d',title:'Merry Christmas · 娜宝',heroKicker:'A LITTLE MAGIC FOR YOU',heroTitle:'Merry Christmas',heading:'A GIFT FROM ME',amount:'¥ 520.00',prefix:'来自',sender:'夏夏',suffix:'的心意，',secondPrefix:'送给最可爱的',recipient:'娜宝',wish:'愿你的每一天，都有甜甜的惊喜 ♡',hint:'— ✦ 点击礼物 ✦ —',replay:'再看一次',buildDuration:5200,palette:['#ffb6db','#fff0fa','#e2abff','#ff83bd','#ffe4ba']};
+const $=id=>document.getElementById(id);document.title=CONFIG.title;document.body.style.background=CONFIG.background;$('heroKicker').textContent=CONFIG.heroKicker;$('heroTitle').textContent=CONFIG.heroTitle;for(const [id,key] of Object.entries({eyebrow:'heading',amount:'amount',pre:'prefix',sender:'sender',post:'suffix',pre2:'secondPrefix',recipient:'recipient',wish:'wish',hint:'hint',again:'replay'}))$(id).textContent=CONFIG[key];
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),gift=$('gift'),panel=$('panel');let W,H,cx,base,treeH,R,DPR;let start=performance.now(),state='build',openAt=0,resetAt=0,burst=[];const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x);let seed=531;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}const rnd=(a,b)=>a+(b-a)*rand();
+const N=2600,tree=Array.from({length:N},()=>{const h=rand(),tier=1-.13*(1-Math.cos(h*TAU*5))*.5;return {h,a:rnd(0,TAU),r:(1-h)*tier*(.56+.44*Math.sqrt(rand())),size:rnd(.45,1.55),phase:rnd(0,TAU),col:CONFIG.palette[Math.floor(rand()*CONFIG.palette.length)]}});tree.sort((a,b)=>a.h-b.h);const stars=Array.from({length:90},()=>({x:rand(),y:rand(),s:rnd(.3,1.4),p:rnd(0,TAU)}));const ground=Array.from({length:340},()=>({a:rnd(0,TAU),r:rnd(.32,1.15),s:rnd(.45,1.4),p:rnd(0,TAU)}));
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);cx=W/2;base=H*.84;treeH=Math.min(H*.68,W*1.3);R=Math.min(W*.42,treeH*.49)}resize();addEventListener('resize',resize);
+// 预绘制发光粒子，避免每帧大量 shadowBlur，适合手机微信。
+const sprites=new Map();function sprite(color){if(!sprites.has(color)){let c=document.createElement('canvas');c.width=c.height=48;let x=c.getContext('2d'),g=x.createRadialGradient(24,24,0,24,24,24);g.addColorStop(0,'#ffffff');g.addColorStop(.12,color);g.addColorStop(.36,color+'70');g.addColorStop(1,color+'00');x.fillStyle=g;x.fillRect(0,0,48,48);sprites.set(color,c)}return sprites.get(color)}function dot(x,y,r,col,a=1){ctx.globalAlpha=clamp(a);let s=r*6;ctx.drawImage(sprite(col),x-s/2,y-s/2,s,s)}function cross(x,y,r,col,a){ctx.globalAlpha=clamp(a);ctx.strokeStyle=col;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.stroke()}
+function spiral(h,t){let a=h*TAU*4.5+t*.24;let r=R*(1-h)*1.06;return {x:cx+Math.cos(a)*r,y:base-h*treeH+Math.sin(a)*r*.13,z:Math.sin(a)}}
+function draw(now){requestAnimationFrame(draw);const t=now/1000;let elapsed=now-start,progress=ease(clamp(elapsed/CONFIG.buildDuration));let fade=state==='reset'?1-ease(clamp((now-resetAt)/700)):1;if(state==='reset'&&fade<=0){start=now;state='build';progress=0;fade=1;burst=[]}
+ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(cx,base-treeH*.35,0,cx,base-treeH*.35,Math.max(W,H)*.63);bg.addColorStop(0,'#47163333');bg.addColorStop(1,'#00000000');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';for(const s of stars)dot(s.x*W,s.y*H,s.s,'#c6a0df',(.18+.15*Math.sin(t+s.p))*fade);
+let appear=ease(clamp(progress*7))*fade;for(const g of ground){let a=g.a+t*.10,r=R*g.r;dot(cx+Math.cos(a)*r,base+12+Math.sin(a)*r*.19,g.s,'#ff9dce',appear*(.25+.28*Math.sin(t*2+g.p)))}
+// 树的粒子按高度逐层出现，和螺旋光带共享 progress。
+const turn=t*.30;for(const p of tree){if(p.h>progress)break;let a=p.a+turn,r=p.r*R,z=Math.sin(a);let local=ease(clamp((progress-p.h)*19+.05));let x=cx+Math.cos(a)*r,y=base-p.h*treeH+z*r*.13;let alpha=(.38+.27*(z+1)/2+.21*Math.sin(t*2.3+p.phase))*local*fade;dot(x,y,p.size*(.8+.32*(z+1)/2),p.col,alpha);if(p.size>1.49&&Math.sin(t*1.6+p.phase)>.91)cross(x,y,3,p.col,alpha*.75)}
+// 从底部开始向上描绘光带，头部始终领先当前生成层。
+if(progress>0){for(let pass=0;pass<2;pass++){ctx.beginPath();let steps=Math.max(2,Math.ceil(420*progress));for(let i=0;i<=steps;i++){let p=spiral(progress*i/steps,t);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=pass?'#ffe5f6':'#ff79c1';ctx.lineWidth=pass?1.35:5;ctx.globalAlpha=fade*(pass?.85:.20);ctx.stroke()}for(let i=0;i<150;i++){let h=progress*i/149,p=spiral(h,t);dot(p.x,p.y,1.45,'#ffb1dc',.55*fade)}let head=spiral(progress,t);dot(head.x,head.y,5,'#ffe7f2',fade*(1-progress*.65));if(progress<1)cross(head.x,head.y,8,'#fff0d0',fade)}
+// 树顶爱心最后逐步点亮。
+let heartAlpha=ease(clamp((elapsed-CONFIG.buildDuration*.92)/850))*fade;if(heartAlpha>0){let y=base-treeH-19;for(let i=0;i<100;i++){let a=i/100*TAU;let x=16*Math.pow(Math.sin(a),3),yy=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);dot(cx+x*1.05,y-yy*1.05,1.45,'#ff9cce',heartAlpha*(.7+.25*Math.sin(t*3+a*3)))}dot(cx,y+15,4,'#ffb2df',heartAlpha*.45)}
+if(state==='build'&&elapsed>=CONFIG.buildDuration+900){state='gift';gift.disabled=false;gift.classList.add('show')}
+if(state==='opening'||state==='card'){let age=(now-openAt)/1000;for(const b of burst){let q=age-b.delay;if(q<0||q>b.life)continue;let a=(1-q/b.life)**1.5;let x=cx+b.vx*q,y=H*.49+b.vy*q+95*q*q;dot(x,y,b.s,b.col,a);if(b.s>1.6)cross(x,y,b.s*2.3,b.col,a)}if(state==='opening'&&age>.67){state='card';panel.inert=false;panel.classList.add('show')}}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+gift.addEventListener('click',()=>{if(state!=='gift')return;state='opening';openAt=performance.now();gift.disabled=true;gift.classList.add('open');burst=Array.from({length:130},()=>{let a=rnd(0,TAU),v=rnd(55,240);return {vx:Math.cos(a)*v,vy:Math.sin(a)*v-45,s:rnd(.6,2.5),life:rnd(.85,1.9),delay:rnd(0,.18),col:CONFIG.palette[Math.floor(rand()*CONFIG.palette.length)]}})});
+$('again').addEventListener('click',()=>{if(state!=='card')return;panel.classList.remove('show');panel.inert=true;gift.classList.remove('show','open');gift.disabled=true;state='reset';resetAt=performance.now()});requestAnimationFrame(draw);
+// 礼盒只在圣诞树完整生成后出现，必须由用户亲手点击打开。
+</script></body></html>
