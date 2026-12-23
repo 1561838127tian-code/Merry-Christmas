@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#8d1728">
+<title>给娜宝的圣诞惊喜</title>
+<style>
+:root{--red:#a91f35;--deep:#681526;--cream:#fff5e8;--gold:#f6d28b;--green:#1f6048}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{min-height:100svh;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#bd4550 0,#812338 48%,#421524 100%);display:flex;align-items:center;justify-content:center}
+.scene{position:relative;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 34px;text-align:center;isolation:isolate}
+.glow{position:absolute;width:min(90vw,480px);aspect-ratio:1;border-radius:50%;background:#ffcf8b;filter:blur(90px);opacity:.13;z-index:-1}
+h1{font-family:Georgia,serif;font-size:clamp(29px,8vw,43px);letter-spacing:3px;margin:0 0 8px;color:#ffe9c5;text-shadow:0 3px 20px #ffcf8b55}
+.subtitle{font-size:14px;letter-spacing:3px;color:#f7d8c7;margin:0 0 30px}
+.instruction{font-size:14px;color:#f9dfc9;margin:18px 0 0;letter-spacing:1px}
+.stocking-button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 18px 18px #25091366);animation:sway 3s ease-in-out infinite;transition:transform .25s}
+.stocking-button:active{transform:scale(.94)}
+.stocking{position:relative;width:190px;height:230px;margin:auto}
+.sock-body{position:absolute;left:38px;top:42px;width:125px;height:155px;background:linear-gradient(135deg,#d9434c,#a51d35 72%);border:5px solid #70172a;border-radius:18px 20px 42px 35px;transform:rotate(8deg);box-shadow:inset 9px 0 12px #ffffff20}
+.sock-foot{position:absolute;left:18px;top:142px;width:145px;height:74px;background:linear-gradient(135deg,#d9434c,#a51d35);border:5px solid #70172a;border-top:0;border-radius:10px 12px 55px 48px;transform:rotate(8deg)}
+.cuff{position:absolute;z-index:2;left:27px;top:29px;width:150px;height:48px;border:5px solid #e7d8c7;border-radius:17px;background:repeating-linear-gradient(90deg,#fff4e6 0 13px,#f0e2d2 13px 17px);box-shadow:0 5px 8px #4c101d55}
+.cuff:after{content:"";position:absolute;left:-4px;right:-4px;bottom:-9px;height:16px;border-radius:50%;background:#fff2e2;border-bottom:3px solid #dfcbbb}
+.heel{position:absolute;z-index:3;left:20px;top:153px;width:48px;height:55px;border-radius:50%;background:#c52d43;transform:rotate(15deg)}
+.toe{position:absolute;z-index:3;left:111px;top:165px;width:48px;height:48px;border-radius:50%;background:#c52d43}
+.star{position:absolute;z-index:4;color:#f9d78f;font-size:30px;text-shadow:0 2px 8px #6e1529}
+.star.one{left:19px;top:75px}.star.two{right:3px;top:110px;font-size:22px}.star.three{right:28px;top:3px;font-size:18px}
+.holly{position:absolute;z-index:4;left:75px;top:89px;font-size:36px}
+.bow{position:absolute;z-index:5;left:2px;top:48px;font-size:44px;transform:rotate(-15deg)}
+.hidden{display:none!important}
+.reveal{width:min(92vw,390px);animation:pop .7s cubic-bezier(.2,.9,.25,1.2) both}
+.envelope{position:relative;padding:25px 20px 24px;border-radius:22px;background:linear-gradient(145deg,#fff9ef,#f5dfc5);color:#702033;box-shadow:0 18px 50px #21091477;border:2px solid #f4d59c}
+.envelope:before{content:"";position:absolute;inset:8px;border:1px dashed #d5a86c;border-radius:15px;pointer-events:none}
+.merry{font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:1px;color:#a51f35;margin:0 0 6px}
+.chinese{font-size:14px;letter-spacing:3px;color:#98623e;margin:0 0 18px}
+.redpacket{position:relative;margin:0 auto 16px;width:170px;height:205px;border-radius:15px;background:linear-gradient(145deg,#e84a4d,#a90e2b 80%);box-shadow:inset 0 0 0 2px #f6bd79,0 8px 16px #5b1c2c33;color:#ffe9b6;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.redpacket:before{content:"";position:absolute;top:-54px;width:190px;height:105px;border-radius:0 0 50% 50%;background:#f5c779;box-shadow:inset 0 -5px 0 #d99a4e}
+.packet-seal{position:absolute;top:25px;width:37px;height:37px;border:2px solid #9f172e;border-radius:50%;background:#f8dda5;color:#9f172e;font-size:20px;line-height:33px;font-weight:bold}
+.amount{position:relative;margin-top:48px;font-family:Georgia,serif;font-size:47px;font-weight:bold;text-shadow:0 2px 0 #7e1427}
+.amount small{font-size:19px;vertical-align:top;margin-right:2px}
+.packet-label{position:relative;font-size:13px;letter-spacing:3px;margin-top:5px}
+.message{font-size:16px;line-height:1.9;margin:8px 0 0;color:#713047}
+.message strong{font-weight:900;color:#b21e39;font-size:18px}
+.note{font-size:11px;color:#a77d69;margin:12px 0 0}
+.again{margin-top:20px;border:1px solid #f4d59c;border-radius:99px;padding:10px 22px;color:#ffe9c5;background:#ffffff12;font-size:13px;cursor:pointer}
+.snow{position:absolute;top:-20px;color:#fff4e8;opacity:.7;animation:fall linear infinite;pointer-events:none}
+.heart{position:absolute;bottom:-20px;color:#ffb4b9;opacity:0;animation:float 4s ease-in infinite;pointer-events:none}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes pop{0%{opacity:0;transform:translateY(35px) scale(.75)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fall{to{transform:translateY(110svh) rotate(360deg)}}
+@keyframes float{0%{opacity:0;transform:translateY(0) scale(.7)}20%{opacity:.8}100%{opacity:0;transform:translateY(-100svh) scale(1.3)}}
+@media(max-height:650px){.scene{padding-top:15px;padding-bottom:15px}.subtitle{margin-bottom:12px}.stocking{transform:scale(.82);margin:-10px auto}.instruction{margin-top:4px}.reveal{transform:scale(.88)}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="glow"></div>
+  <h1>Christmas Surprise</h1>
+  <p class="subtitle">一份藏在圣诞袜里的小惊喜</p>
+  <button class="stocking-button" id="stocking" aria-label="点击圣诞袜打开惊喜">
+    <div class="stocking">
+      <span class="star one">✦</span><span class="star two">✧</span><span class="star three">✦</span>
+      <div class="sock-body"></div><div class="sock-foot"></div><div class="heel"></div><div class="toe"></div>
+      <div class="cuff"></div><div class="bow">🎀</div><div class="holly">🎄</div>
+    </div>
+  </button>
+  <p class="instruction" id="instruction">轻轻点一下圣诞袜，拆开惊喜 ♡</p>
+  <section class="reveal hidden" id="reveal" aria-live="polite">
+    <div class="envelope">
+      <p class="merry">Merry Christmas</p>
+      <p class="chinese">圣 诞 快 乐 · 给 最 特 别 的 你</p>
+      <div class="redpacket">
+        <div class="packet-seal">福</div>
+        <div class="amount"><small>¥</small>520</div>
+        <div class="packet-label">圣诞专属红包</div>
+      </div>
+      <p class="message">来自 <strong>夏夏</strong> 的心意<br>送给最可爱的 <strong>娜宝</strong> ♡</p>
+      <p class="note">愿你的每一天，都有甜甜的惊喜。</p>
+    </div>
+    <button class="again" id="again">再看一次 ✨</button>
+  </section>
+</main>
+<script>
+const stocking=document.getElementById('stocking');
+const reveal=document.getElementById('reveal');
+const instruction=document.getElementById('instruction');
+stocking.addEventListener('click',()=>{
+  stocking.classList.add('hidden');
+  instruction.classList.add('hidden');
+  reveal.classList.remove('hidden');
+  burst();
+});
+document.getElementById('again').addEventListener('click',()=>{
+  reveal.classList.add('hidden');
+  stocking.classList.remove('hidden');
+  instruction.classList.remove('hidden');
+});
+function burst(){
+  for(let i=0;i<18;i++){
+    const el=document.createElement('span');
+    el.className='heart';el.textContent=['♥','♡','✦'][i%3];
+    el.style.left=(Math.random()*100)+'vw';
+    el.style.animationDelay=(Math.random()*1.2)+'s';
+    el.style.animationDuration=(3+Math.random()*2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5500);
+  }
+}
+for(let i=0;i<24;i++){
+  const el=document.createElement('span');el.className='snow';el.textContent='❄';
+  el.style.left=(Math.random()*100)+'vw';
+  el.style.fontSize=(9+Math.random()*13)+'px';
+  el.style.animationDuration=(6+Math.random()*9)+'s';
+  el.style.animationDelay=(-Math.random()*12)+'s';
+  document.body.appendChild(el);
+}
+</script>
+</body>
+</html>
