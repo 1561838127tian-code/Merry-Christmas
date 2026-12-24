@@ -8,7 +8,7 @@
 <main><h2>回忆收藏夹 <i>✧</i></h2><div class="cards"></div><footer>夏夏　<i>♡</i>　娜宝</footer></main>
 <dialog><div class="row"><h2 id="title"></h2><button class="close" aria-label="关闭" onclick="modal.close?modal.close():modal.removeAttribute('open')">×</button></div><div id="content"></div></dialog>
 <script>
-const $=s=>document.querySelector(s),modal=$('dialog'),titles=['本机相册','节日惊喜','我的信笺'];
+const $=s=>document.querySelector(s),modal=$('dialog'),titles=['时光相册','节日惊喜','双人信箱'];
 titles.forEach((t,i)=>$('.cards').innerHTML+='<button class="card" onclick="show('+i+')"><canvas></canvas><div><b>'+t+'</b><p>'+['收藏喜欢的瞬间','专属娜宝的圣诞树','写下想对你说的话'][i]+'</p></div></button>')
 function draw(el,k){
 let w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,2),c=el.getContext('2d'),seed=2145,R=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -38,22 +38,108 @@ if(k==3){c.rotate(-.15);rect(-85,-38,170,108,'#e795a0');path('M-85 -38L0 -91L85 
 }}
 function paint(){document.querySelectorAll("canvas:not(#scene)").forEach(draw)}paint();onresize=paint;
 const box=$('#content');let db;
-function show(i){
+function drawLocal(i,skip){
 $('#title').textContent=titles[i];if(!modal.open)modal.showModal?modal.showModal():modal.setAttribute("open","")
 if(i===1){box.innerHTML='<article><time>2026.12.24 · 平安夜</time><h2>专属娜宝的圣诞树</h2><p>娜宝，树下藏着夏夏给你的礼物。记得点开看看。</p><a class="pill" href="https://1561838127tian-code.github.io/Merry-Christmas/?v=20261224-gift-toggle" rel="noopener">点亮圣诞树 ✧</a></article>';return}
+if(skip){box.innerHTML='';return}
 box.innerHTML='<p class="hint">仅本机可见，不会发送给对方。清除浏览器数据后会丢失，请另存原件。</p>'+(i?'<textarea rows="4" maxlength="5000" placeholder="亲爱的娜宝，今天想跟你说……"></textarea><button class="pill">保存这封信</button>':'<input type="file" accept="image/*" hidden multiple><button class="pill">＋ 添加照片</button>')+'<section></section>'
-const list=$('section'),btn=$('#content button');btn.disabled=true
+const list=$('section'),btn=$('#content .pill');btn.disabled=true
 function fail(){list.textContent='无法保存，请检查浏览器的存储权限和可用空间。'}
 function use(){btn.disabled=false
 function store(mode='readonly'){return db.transaction('items',mode).objectStore('items')}
 function refresh(){let q=store().getAll();q.onsuccess=()=>{list.innerHTML='';for(let item of q.result.reverse().filter(a=>a.i===i)){
 let el=document.createElement('article');if(i)el.textContent=item.data+'\n';else{let pic=new Image();pic.src=item.data;pic.alt='相册照片';el.append(pic)}
-let bar=document.createElement('div');bar.className='row';bar.innerHTML='<time>'+item.date+'</time><button>删除</button>';bar.lastChild.onclick=()=>{if(confirm('确定删除这条回忆吗？'))store('readwrite').delete(item.id).onsuccess=refresh};el.append(bar);list.append(el)}}}
+let bar=document.createElement('div');bar.className='row';bar.innerHTML='<time>'+item.date+'</time><button>删除</button>';bar.lastChild.onclick=()=>{if(confirm('确定删除这条回忆吗？'))store('readwrite').delete(item.id).onsuccess=refresh};const saveCopy=document.createElement('a');saveCopy.textContent='另存';saveCopy.className='mini';saveCopy.download='memory-'+item.id+(i?'.txt':'.'+(item.data.slice(11).split(';')[0].replace(/[^a-z0-9]/gi,'')||'jpg'));saveCopy.href=i?'data:text/plain;charset=utf-8,'+encodeURIComponent(item.data):item.data;bar.append(saveCopy);el.append(bar);list.append(el)}}}
 function save(data){let s=store('readwrite');s.transaction.onabort=fail;s.transaction.oncomplete=()=>{if(i&&box.querySelector('textarea')?.value.trim()===data)box.querySelector('textarea').value='';refresh()};s.add({i,data,date:new Date().toLocaleDateString('zh-CN')})}
 if(i){let area=$('textarea');btn.onclick=()=>area.value.trim()?save(area.value.trim()):area.focus()}
 else{let input=$('input');btn.onclick=()=>input.click();input.onchange=()=>{for(let file of input.files){if(!file.type.startsWith('image/'))continue;let r=new FileReader();r.onload=()=>save(r.result);r.onerror=fail;r.readAsDataURL(file)}input.value=''}}
 refresh()}
 if(db)use();else{let q=indexedDB.open('summer-nabao-local-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('items',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>{db=q.result;if(list.isConnected)use()};q.onerror=fail}}
+const config={"url":"https://pcpozutdjizxniyxsvlo.supabase.co","key":"sb_publishable_5erPDJ7hVKv3CvnjxQVcxw_r-f5eiNR","email":"island-pcpozutd@example.com"}
+let access='',refreshTimer,view=0,activeKind=0
+const ready=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)&&config.key.startsWith('sb_publishable_')&&config.email.includes('@')
+async function remote(path,opts={},auth=true){
+ if(!ready)throw Error('云端尚未连接，仍可使用本机。')
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000)
+ try{
+ const r=await fetch(config.url+path,{...opts,signal:abort.signal,cache:'no-store',headers:{apikey:config.key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+access}:{}),...opts.headers}})
+ if(!r.ok){if(auth&&r.status===401)access=''
+ throw Error(r.status===429?'请求太频繁，请稍后再试':!auth&&path.includes('token')?'登录未成功，请核对共用密码和账号配置':r.status===401?'登录已过期，请重新解锁':'云端暂不可用，请检查项目设置（'+r.status+'）')}
+ return r.status===204?null:await r.json()
+ }catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('连接失败，请在当前网络重试。');throw e}
+ finally{clearTimeout(timer)}
+}
+const styles=document.createElement('style')
+styles.textContent='.pair{width:100%;display:flex;gap:5px;padding:4px;border-radius:25px;background:#10152f;margin:15px 0}.pair button{padding:8px;border-radius:21px;flex:1;font-size:15px}.pair .on{background:#45446b;color:#fff}#pass,select{padding:12px;border:1px solid #706e94;border-radius:12px;color:white;background:#131834;font-size:16px}#pass{width:100%}.mini{color:#ffc3d3;font-size:14px;padding:9px 0}#sync{font-size:14px;line-height:1.7;color:#ffe0b4;margin:12px 0}.row{gap:10px;flex-wrap:wrap}section article{line-height:1.8}button:disabled{opacity:.55}'
+document.head.append(styles)
+function show(i,local=false){
+ activeKind=i;const n=++view;clearInterval(refreshTimer)
+ drawLocal(i,!local&&i!==1)
+ if(i===1)return
+ box.insertAdjacentHTML('afterbegin','<div class="pair"><button id="shared">双人空间</button><button id="local">仅本机</button></div>')
+ $('#shared').onclick=()=>show(i);$('#local').onclick=()=>show(i,true);$(local?'#local':'#shared').className='on'
+ if(local)return
+ const pane=document.createElement('div');box.append(pane)
+ if(!access){
+ pane.innerHTML='<p class="hint">'+(ready?'共用密码只用于双人空间。双方均可查看和删除内容，照片会压缩，请另存原件。':'双人空间还没有接入云端，原有内容可在「仅本机」中查看。')+'</p>'+(ready?'<form><input id="pass" placeholder="共用密码" type="password" autocomplete="current-password" required><div class="row"><button class="pill">解锁空间</button><button class="mini" type="button" id="test">测试连接</button></div></form>':'')+'<div id="sync" role="status"></div>'
+ if(!ready)return
+ const out=$('#sync'),form=pane.querySelector('form'),pass=$('#pass')
+ $('#test').onclick=async()=>{out.textContent='正在连接…';try{await remote('/auth/v1/settings',{},false);out.textContent='当前网络能连接登录服务。请解锁后再测试收发。'}catch(e){out.textContent=e.message}}
+ form.onsubmit=async e=>{e.preventDefault();out.textContent='正在解锁…';const submit=form.querySelector('button');submit.disabled=true
+ try{const session=await remote('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:config.email,password:pass.value})},false)
+ if(n!==view||!modal.open)return;access=session.access_token
+ const member=await remote('/rest/v1/rpc/island_access',{method:'POST',body:'{}'})
+ if(!member){access='';throw Error('账号已登录，但尚未获准访问双人空间。')}
+ if(n!==view||!modal.open)return;pass.value='';show(i)}
+ catch(e){if(n===view)access='';out.textContent=e.message}finally{submit.disabled=false}}
+ return}
+ const kind=i?'letter':'photo',path='/rest/v1/island_notes'
+ pane.innerHTML='<div class="row"><label>署名　<select id="sender"><option>夏夏</option><option>娜宝</option></select></label><button class="mini" id="lock">锁定</button></div>'+(i?'<textarea maxlength="5000" rows="3" placeholder="今天想跟你说……"></textarea>':'<input hidden type="file" accept="image/*">')+'<div class="row"><button class="pill" id="publish">'+(i?'发送给对方':'选择并分享照片')+'</button><button id="reload" class="mini">刷新</button></div><div role="status" id="sync"></div><section></section><button hidden class="mini" id="older">更早的回忆</button>'
+ const out=$('#sync'),list=$('section'),btn=$('#publish'),sender=$('#sender'),field=pane.querySelector(i?'textarea':'input'),more=$('#older')
+ try{sender.value=localStorage.islandBy||'夏夏'}catch{}
+ sender.onchange=()=>{try{localStorage.islandBy=sender.value}catch{}}
+ $('#lock').onclick=()=>{access='';show(i)}
+ let seq=0,cursor='',busy=false,signature=''
+ function fail(e){out.textContent=e.message;if(!access&&view===n&&modal.open){show(i);$('#sync').textContent='请重新解锁。'}}
+ async function refresh(append=false){
+ const s=++seq
+ try{const rows=await remote(path+'?select=id,sender,created_at,content&kind=eq.'+kind+'&order=created_at.desc&limit=7'+(append?'&created_at=lt.'+encodeURIComponent(cursor):''))
+ if(n!==view||s!==seq)return
+ const sig=rows.map(a=>a.id).join()
+ if(append||sig!==signature||signature==='reset'){if(!append)list.replaceChildren()
+ for(const a of rows.slice(0,6)){
+ const el=document.createElement('article'),bar=document.createElement('div'),label=document.createElement('time'),remove=document.createElement('button')
+ if(i)el.textContent=a.content+'\n'
+ else{const img=new Image();img.alt='分享的照片';img.src=a.content;el.append(img)}
+ label.textContent=a.sender+' · '+new Date(a.created_at).toLocaleString('zh-CN');remove.textContent='删除';bar.className='row';bar.append(label,remove)
+ if(i){const reply=document.createElement('button');reply.textContent='回复';reply.onclick=()=>{const t='回复'+a.sender+'「'+a.content.slice(0,18)+(a.content.length>18?'…':'')+'」\n';field.value=t+field.value;field.focus()};bar.append(reply)}
+ el.append(bar);list.append(el)
+ remove.onclick=async()=>{if(!confirm('确定从双方的空间删除这条内容？'))return;try{await remote(path+'?id=eq.'+a.id,{method:'DELETE'});signature='reset';await refresh()}catch(e){fail(e)}}}
+ cursor=rows[Math.min(5,rows.length-1)]?.created_at;signature=append?'older':sig}
+ more.hidden=rows.length<7
+ out.textContent=list.childElementCount?'已同步 · 双方可见':'还没有共享内容。'
+ }catch(e){fail(e)}}
+ async function send(value){
+ if(busy)return false
+ busy=true;btn.disabled=true;out.textContent='正在分享…'
+ try{
+ let content=value
+ if(!i){const img=new Image(),src=URL.createObjectURL(value)
+ try{img.src=src;await img.decode();const c=document.createElement('canvas')
+ for(const size of [1440,1080,800,540]){const scale=Math.min(1,size/Math.max(img.width,img.height));c.width=Math.max(1,img.width*scale);c.height=Math.max(1,img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);content=c.toDataURL('image/jpeg',.8);if(content.length<990000)break}}
+ finally{URL.revokeObjectURL(src)}}
+ if(view!==n||!modal.open||!access)return false;await remote(path+'?select=id',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({sender:sender.value,kind,content})})
+ await refresh();return true
+ }catch(e){fail(e);return false}finally{busy=false;btn.disabled=false}}
+ if(i)btn.onclick=async()=>{const val=field.value;if(!val.trim())return field.focus();if(await send(val.trim())&&field.value===val)field.value=''}
+ else{btn.onclick=()=>field.click();field.onchange=async()=>{if(field.files[0])await send(field.files[0]);field.value=''}}
+ $('#reload').onclick=()=>refresh();more.onclick=()=>refresh(true)
+ out.textContent='读取中…';refresh()
+ refreshTimer=setInterval(async()=>{if(n!==view||!modal.open||document.hidden||busy||signature==='older')return
+ try{const rows=await remote(path+'?select=id&kind=eq.'+kind+'&order=created_at.desc&limit=7');if(n===view&&rows.map(a=>a.id).join()!==signature)await refresh()}catch(e){fail(e)}},15000)
+}
+modal.addEventListener('close',()=>{clearInterval(refreshTimer);view++;box.replaceChildren()})
+
 </script><script>
 (()=>{
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),pause=document.querySelector('#pause'),{sin,cos,PI}=Math;
